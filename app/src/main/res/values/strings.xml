@@ -102,6 +102,21 @@
     <string name="error_already_cancelled">This request was cancelled.</string>
     <string name="error_intent_not_found">Posting request not found. Please try again.</string>
 
+    <!-- M05 — Transfers -->
+    <string name="title_transfer">Transfer Funds</string>
+    <string name="title_review_transfer">Review Transfer</string>
+    <string name="label_transfer_from">From account</string>
+    <string name="label_transfer_to">To account</string>
+    <string name="label_from">From</string>
+    <string name="label_to">To</string>
+    <string name="label_after_transfer">Projected balances after transfer</string>
+    <string name="btn_review_transfer">Review transfer</string>
+    <string name="btn_confirm_transfer">Confirm simulated transfer</string>
+    <string name="review_transfer_moving">Moving</string>
+    <string name="simulation_disclaimer_full">SIMULATION ONLY — no real money will move</string>
+    <string name="warning_may_be_insufficient">Warning: source balance may be insufficient.</string>
+    <string name="error_no_accounts_for_transfer">You need at least two accounts to make a transfer.</string>
+
     <!-- Accessibility -->
     <string name="cd_back">Back</string>
 

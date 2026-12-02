@@ -72,6 +72,16 @@
             android:name=".ui.money.ReceiptActivity"
             android:exported="false" />
 
+        <!-- M05 — Transfers -->
+        <activity
+            android:name=".ui.money.TransferActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.money.TransferReviewActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

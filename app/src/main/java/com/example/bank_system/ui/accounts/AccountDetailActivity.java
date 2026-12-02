@@ -75,7 +75,14 @@ public final class AccountDetailActivity extends BaseProtectedActivity {
                        tvName.getText() != null ? tvName.getText().toString() : "");
             startActivity(i);
         });
-        btnTransfer.setOnClickListener(v -> showComingSoon("Transfer — available in M05"));
+        btnTransfer.setOnClickListener(v -> {
+            Intent i = new Intent(this, com.example.bank_system.ui.money.TransferActivity.class);
+            i.putExtra(com.example.bank_system.ui.money.TransferActivity.EXTRA_SOURCE_ACCOUNT_ID,
+                       accountId);
+            i.putExtra(com.example.bank_system.ui.money.TransferActivity.EXTRA_SOURCE_ACCOUNT_NAME,
+                       tvName.getText() != null ? tvName.getText().toString() : "");
+            startActivity(i);
+        });
     }
 
     @Override
