@@ -72,6 +72,36 @@
     <string name="error_must_be_spending">Only Spending accounts can be selected for planning.</string>
     <string name="error_overflow">Amount is outside the supported demo range.</string>
 
+    <!-- M04 — Money operations -->
+    <string name="title_add_funds">Add Demo Funds</string>
+    <string name="title_expense">Record Expense</string>
+    <string name="title_receipt">Receipt</string>
+    <string name="hint_amount">Amount (e.g. 1000.00)</string>
+    <string name="hint_note_optional">Note (optional)</string>
+    <string name="hint_category_optional">Category (optional)</string>
+    <string name="btn_review">Review</string>
+    <string name="btn_confirm_funding">Confirm — Add demo funds</string>
+    <string name="btn_confirm_expense">Confirm — Record expense</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_done">Done</string>
+    <string name="review_adding_to">Adding to</string>
+    <string name="review_spending_from">Spending from</string>
+    <string name="review_amount">Amount</string>
+    <string name="simulation_disclaimer_short">SIMULATION ONLY — no real money moves</string>
+    <string name="receipt_type_label">Transaction type</string>
+    <string name="receipt_amount_label">Amount</string>
+    <string name="receipt_account_label">Account</string>
+    <string name="receipt_time_label">Posted at</string>
+    <string name="error_receipt_not_found">Receipt not found. The operation may still have posted — check your history.</string>
+    <string name="error_amount_required">Please enter an amount.</string>
+    <string name="error_amount_invalid">Enter a valid amount with up to two decimal places (e.g. 125.75).</string>
+    <string name="error_amount_must_be_positive">Amount must be greater than R0.00.</string>
+    <string name="error_amount_too_large">Amount exceeds the maximum demo value of R10,000,000.00.</string>
+    <string name="error_insufficient_funds">Insufficient simulated funds in this account.</string>
+    <string name="error_same_account">Source and destination must be different accounts.</string>
+    <string name="error_already_cancelled">This request was cancelled.</string>
+    <string name="error_intent_not_found">Posting request not found. Please try again.</string>
+
     <!-- Accessibility -->
     <string name="cd_back">Back</string>
 

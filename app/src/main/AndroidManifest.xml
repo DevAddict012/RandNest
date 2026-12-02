@@ -57,6 +57,21 @@
             android:name=".ui.accounts.AccountDetailActivity"
             android:exported="false" />
 
+        <!-- M04 — Money operations -->
+        <activity
+            android:name=".ui.money.FundingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.money.ExpenseActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.money.ReceiptActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

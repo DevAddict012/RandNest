@@ -61,8 +61,20 @@ public final class AccountDetailActivity extends BaseProtectedActivity {
         if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
         // Money action stubs — enabled in M04 / M05
-        btnAddFunds.setOnClickListener(v -> showComingSoon("Add demo funds — available in M04"));
-        btnExpense.setOnClickListener(v  -> showComingSoon("Record expense — available in M04"));
+        btnAddFunds.setOnClickListener(v -> {
+            Intent i = new Intent(this, com.example.bank_system.ui.money.FundingActivity.class);
+            i.putExtra(com.example.bank_system.ui.money.FundingActivity.EXTRA_ACCOUNT_ID,   accountId);
+            i.putExtra(com.example.bank_system.ui.money.FundingActivity.EXTRA_ACCOUNT_NAME,
+                       tvName.getText() != null ? tvName.getText().toString() : "");
+            startActivity(i);
+        });
+        btnExpense.setOnClickListener(v -> {
+            Intent i = new Intent(this, com.example.bank_system.ui.money.ExpenseActivity.class);
+            i.putExtra(com.example.bank_system.ui.money.ExpenseActivity.EXTRA_ACCOUNT_ID,   accountId);
+            i.putExtra(com.example.bank_system.ui.money.ExpenseActivity.EXTRA_ACCOUNT_NAME,
+                       tvName.getText() != null ? tvName.getText().toString() : "");
+            startActivity(i);
+        });
         btnTransfer.setOnClickListener(v -> showComingSoon("Transfer — available in M05"));
     }
 

@@ -8,10 +8,13 @@ import android.os.Bundle;
 import com.example.bank_system.data.RandNestDbHelper;
 import com.example.bank_system.data.repository.AccountRepository;
 import com.example.bank_system.data.repository.AuthRepository;
+import com.example.bank_system.data.repository.MoneyRepository;
 import com.example.bank_system.data.sqlite.SqliteAccountRepository;
 import com.example.bank_system.data.sqlite.SqliteAuthRepository;
+import com.example.bank_system.data.sqlite.SqliteMoneyRepository;
 import com.example.bank_system.domain.service.AccountService;
 import com.example.bank_system.domain.service.AuthService;
+import com.example.bank_system.domain.service.MoneyService;
 import com.example.bank_system.domain.service.SessionManager;
 
 import java.util.concurrent.ExecutorService;
@@ -41,6 +44,7 @@ public final class RandNestApp extends Application {
     private SessionManager   sessionManager;
     private AuthService      authService;
     private AccountService   accountService;
+    private MoneyService     moneyService;
 
     // Track how many activities are currently visible (started but not stopped)
     private int visibleActivityCount = 0;
@@ -62,6 +66,9 @@ public final class RandNestApp extends Application {
 
         AccountRepository accountRepo = new SqliteAccountRepository(dbHelper);
         accountService              = new AccountService(accountRepo);
+
+        MoneyRepository moneyRepo = new SqliteMoneyRepository(dbHelper);
+        moneyService              = new MoneyService(moneyRepo, sessionManager);
 
         // Register lifecycle callbacks to track background/foreground transitions
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
@@ -105,4 +112,5 @@ public final class RandNestApp extends Application {
     public SessionManager   getSessionManager()   { return sessionManager; }
     public AuthService      getAuthService()      { return authService; }
     public AccountService   getAccountService()   { return accountService; }
+    public MoneyService     getMoneyService()     { return moneyService; }
 }
