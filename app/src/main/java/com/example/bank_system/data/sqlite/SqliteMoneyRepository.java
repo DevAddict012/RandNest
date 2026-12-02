@@ -16,6 +16,7 @@ import com.example.bank_system.domain.model.OperationPayload;
 import com.example.bank_system.domain.model.OperationType;
 import com.example.bank_system.domain.model.Receipt;
 import com.example.bank_system.domain.model.SubmissionIntent;
+import com.example.bank_system.domain.model.TransactionDetail;
 import com.example.bank_system.domain.util.MoneyParser;
 
 import java.nio.charset.StandardCharsets;
@@ -347,6 +348,70 @@ public final class SqliteMoneyRepository implements MoneyRepository {
             return Result.ok(rows);
         } catch (SQLiteException e) {
             Log.e(TAG, "listHistory failed", e);
+            return Result.error(ResultCode.STORAGE_ERROR, "error_storage");
+        }
+    }
+
+    // =========================================================================
+    // getTransactionDetail
+    // =========================================================================
+
+    @Override
+    public Result<TransactionDetail> getTransactionDetail(String operationId) {
+        String opSql =
+            "SELECT o.operation_type, o.posted_at_ms, o.note, o.category," +
+            "       pb.bill_id" +
+            " FROM money_operations o" +
+            " LEFT JOIN planned_bills pb ON pb.paid_operation_id = o.operation_id" +
+            " WHERE o.operation_id = ?";
+
+        String legSql =
+            "SELECT e.account_id, a.account_name, e.delta_cents" +
+            " FROM ledger_entries e" +
+            " JOIN accounts a ON a.account_id = e.account_id" +
+            " WHERE e.operation_id = ?" +
+            " ORDER BY e.delta_cents DESC"; // credit first
+
+        try (SQLiteDatabase db = helper.getReadableDatabase()) {
+
+            // Load operation header
+            OperationType opType;
+            long          postedAtMs;
+            String        note, category, billId;
+
+            try (Cursor c = db.rawQuery(opSql, new String[]{ operationId })) {
+                if (!c.moveToFirst()) {
+                    return Result.error(ResultCode.NOT_FOUND, "error_not_found");
+                }
+                opType     = OperationType.fromString(c.getString(0));
+                postedAtMs = c.getLong(1);
+                note       = c.isNull(2) ? null : c.getString(2);
+                category   = c.isNull(3) ? null : c.getString(3);
+                billId     = c.isNull(4) ? null : c.getString(4);
+            }
+
+            // Load legs
+            java.util.List<TransactionDetail.Leg> legs = new java.util.ArrayList<>();
+            try (Cursor c = db.rawQuery(legSql, new String[]{ operationId })) {
+                while (c.moveToNext()) {
+                    legs.add(new TransactionDetail.Leg(
+                            c.getString(0),  // account_id
+                            c.getString(1),  // account_name
+                            c.getLong(2)     // delta_cents
+                    ));
+                }
+            }
+
+            if (legs.isEmpty()) {
+                return Result.error(ResultCode.CORRUPT_DATA, "error_corrupt_data");
+            }
+
+            return Result.ok(new TransactionDetail(
+                    operationId, opType, postedAtMs,
+                    note, category, legs, billId));
+
+        } catch (SQLiteException e) {
+            Log.e(TAG, "getTransactionDetail failed", e);
             return Result.error(ResultCode.STORAGE_ERROR, "error_storage");
         }
     }

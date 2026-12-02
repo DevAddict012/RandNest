@@ -82,6 +82,15 @@
             android:name=".ui.money.TransferReviewActivity"
             android:exported="false" />
 
+        <!-- M06 — History and transaction detail -->
+        <activity
+            android:name=".ui.history.HistoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.history.TransactionDetailActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

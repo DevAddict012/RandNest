@@ -117,6 +117,18 @@
     <string name="warning_may_be_insufficient">Warning: source balance may be insufficient.</string>
     <string name="error_no_accounts_for_transfer">You need at least two accounts to make a transfer.</string>
 
+    <!-- M06 — History and transaction detail -->
+    <string name="title_history">Transaction History</string>
+    <string name="title_transaction_detail">Transaction Detail</string>
+    <string name="history_empty">No transactions yet.\nComplete a funding, expense or transfer to see history here.</string>
+    <string name="btn_load_more">Load more</string>
+    <string name="btn_view_history">View history</string>
+    <string name="detail_accounts_label">Accounts</string>
+    <string name="detail_category_label">Category</string>
+    <string name="detail_ref_label">Reference</string>
+    <string name="detail_linked_bill">Settles bill: %s</string>
+    <string name="error_not_found">Record not found.</string>
+
     <!-- Accessibility -->
     <string name="cd_back">Back</string>
 

@@ -53,6 +53,29 @@ public final class DashboardActivity extends BaseProtectedActivity {
         btnAccounts.setOnClickListener(v ->
                 startActivity(new Intent(this, AccountsActivity.class)));
 
+        // History nav — opens history for selected Spending account if one exists
+        btnHistory.setOnClickListener(v -> {
+            RandNestApp app = RandNestApp.from(this);
+            getExecutor().execute(() -> {
+                com.example.bank_system.common.Result<com.example.bank_system.domain.model.VirtualAccount>
+                    r = app.getAccountService().getSelectedSpendingAccount();
+                mainHandler.post(() -> {
+                    if (gone()) return;
+                    if (r.isOk() && r.getValue() != null) {
+                        Intent i = new Intent(this,
+                                com.example.bank_system.ui.history.HistoryActivity.class);
+                        i.putExtra(com.example.bank_system.ui.history.HistoryActivity.EXTRA_ACCOUNT_ID,
+                                   r.getValue().getAccountId());
+                        i.putExtra(com.example.bank_system.ui.history.HistoryActivity.EXTRA_ACCOUNT_NAME,
+                                   r.getValue().getAccountName());
+                        startActivity(i);
+                    } else {
+                        tvSafeToSpend.setText(getString(R.string.dashboard_no_account_hint));
+                    }
+                });
+            });
+        });
+
         // Stubs for future milestones
         btnBills.setOnClickListener(v ->
                 tvSafeToSpend.setText(getString(R.string.coming_soon)));

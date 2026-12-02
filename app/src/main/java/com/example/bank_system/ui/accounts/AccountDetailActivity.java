@@ -39,6 +39,7 @@ public final class AccountDetailActivity extends BaseProtectedActivity {
     private Button      btnAddFunds;
     private Button      btnExpense;
     private Button      btnTransfer;
+    private Button      btnHistory;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,11 +57,11 @@ public final class AccountDetailActivity extends BaseProtectedActivity {
         btnAddFunds = findViewById(R.id.btn_add_funds);
         btnExpense  = findViewById(R.id.btn_expense);
         btnTransfer = findViewById(R.id.btn_transfer);
+        btnHistory  = findViewById(R.id.btn_history);
 
         View btnBack = findViewById(R.id.btn_back);
         if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        // Money action stubs — enabled in M04 / M05
         btnAddFunds.setOnClickListener(v -> {
             Intent i = new Intent(this, com.example.bank_system.ui.money.FundingActivity.class);
             i.putExtra(com.example.bank_system.ui.money.FundingActivity.EXTRA_ACCOUNT_ID,   accountId);
@@ -83,6 +84,17 @@ public final class AccountDetailActivity extends BaseProtectedActivity {
                        tvName.getText() != null ? tvName.getText().toString() : "");
             startActivity(i);
         });
+        if (btnHistory != null) {
+            btnHistory.setOnClickListener(v -> {
+                Intent i = new Intent(this,
+                        com.example.bank_system.ui.history.HistoryActivity.class);
+                i.putExtra(com.example.bank_system.ui.history.HistoryActivity.EXTRA_ACCOUNT_ID,
+                           accountId);
+                i.putExtra(com.example.bank_system.ui.history.HistoryActivity.EXTRA_ACCOUNT_NAME,
+                           tvName.getText() != null ? tvName.getText().toString() : "");
+                startActivity(i);
+            });
+        }
     }
 
     @Override

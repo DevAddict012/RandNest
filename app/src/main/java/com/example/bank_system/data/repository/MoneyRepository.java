@@ -74,6 +74,13 @@ public interface MoneyRepository {
     Result<List<LedgerHistoryRow>> listHistory(String accountId, int limit, int offset);
 
     /**
+     * Returns full detail for one posted operation including all ledger legs
+     * with resolved account names. Returns NOT_FOUND if the operation does
+     * not exist or does not belong to the local profile.
+     */
+    Result<TransactionDetail> getTransactionDetail(String operationId);
+
+    /**
      * Marks an already-displayed receipt as acknowledged.
      * Sets acknowledged_at_ms on the intent row.
      */

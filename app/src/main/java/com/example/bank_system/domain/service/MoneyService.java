@@ -7,6 +7,7 @@ import com.example.bank_system.domain.model.LedgerHistoryRow;
 import com.example.bank_system.domain.model.OperationPayload;
 import com.example.bank_system.domain.model.Receipt;
 import com.example.bank_system.domain.model.SubmissionIntent;
+import com.example.bank_system.domain.model.TransactionDetail;
 import com.example.bank_system.domain.util.MoneyParser;
 
 import java.util.List;
@@ -136,6 +137,10 @@ public final class MoneyService {
 
     public Result<Receipt> findReceipt(String operationId) {
         return moneyRepository.findReceipt(operationId);
+    }
+
+    public Result<TransactionDetail> getTransactionDetail(String operationId) {
+        return moneyRepository.getTransactionDetail(operationId);
     }
 
     public Result<List<LedgerHistoryRow>> listHistory(String accountId, int page) {

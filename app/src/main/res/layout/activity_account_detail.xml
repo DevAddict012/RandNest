@@ -192,6 +192,14 @@
                 android:text="@string/btn_transfer"
                 style="@style/RandNest.Button.Text" />
 
+            <Button
+                android:id="@+id/btn_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/btn_view_history"
+                style="@style/RandNest.Button.Text" />
+
         </LinearLayout>
     </ScrollView>
 
